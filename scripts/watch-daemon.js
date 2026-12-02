@@ -7,8 +7,10 @@ function arg(n, d) { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 
 const INTERVAL = Number(arg('interval', 5000));
 const TIMEOUT = Number(arg('timeout', 86400000));
 const PORT = 9222;
-const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const EDGE_ARGS = ['--remote-debugging-port=9222', '--user-data-dir=C:\\edge-debug', '--no-first-run', '--no-default-browser-check'];
+const path = require('path');
+const EDGE = process.env.DOUYIN_EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const PROFILE = process.env.DOUYIN_EDGE_PROFILE || path.join(__dirname, 'edge-profile');
+const EDGE_ARGS = ['--remote-debugging-port=9222', `--user-data-dir=${PROFILE}`, '--no-first-run', '--no-default-browser-check'];
 const CHAT = 'https://www.douyin.com/chat?isPopup=1';
 
 function req(method, path, body) {

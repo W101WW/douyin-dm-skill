@@ -1,5 +1,5 @@
 // dy.js — 抖音网页端高层动作封装（一条命令做完一件事）
-// 依赖 Edge: msedge --remote-debugging-port=9222 --user-data-dir=C:\edge-debug
+// 依赖 Edge: msedge --remote-debugging-port=9222 --user-data-dir=<你的 profile 目录>
 //
 // 用法:
 //   node tools/dy.js snap

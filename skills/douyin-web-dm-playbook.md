@@ -9,18 +9,16 @@
 
 ## 一、固定参数（直接用，不要再试错）
 
-- Edge：C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
-- 启动：
-  Start-Process "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" -ArgumentList '--remote-debugging-port=9222','--user-data-dir=C:\edge-debug','--no-first-run','--no-default-browser-check'
-  （C:\edge-debug 里已有抖音登录态，别换目录，换了要重新扫码）
+- Edge：按系统安装路径（Windows 常见 C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe）
+- 启动（profile 目录换成自己的，第一次要在里面扫码登录抖音；登录态一直复用）：
+  Start-Process "<你的 msedge.exe>" -ArgumentList '--remote-debugging-port=9222','--user-data-dir=<你的 profile 目录>','--no-first-run','--no-default-browser-check'
 - 调试端口：9222，探活 http://127.0.0.1:9222/json/list
 - 私信页：https://www.douyin.com/chat?isPopup=1（/messages 是 404）
-- 本机视口：1528 × 779，devicePixelRatio = 1.25
+- 视口尺寸随窗口变化，坐标一律现取，别写死
 
 ## 二、工具
 
-D:\Aurabot\qq-chats\tools\cdp.js
-node：C:\Users\WWW\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe
+scripts\cdp.js（用你自己的 node，18+，需带内置 WebSocket）
 
 - node cdp.js pages                                列标签页
 - node cdp.js eval "<js>" [--idx n] [--url substr] 页面里跑 JS，返回 JSON
@@ -187,7 +185,7 @@ node：C:\Users\WWW\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\
 
 ## 十二、其他抖音 skill 仓库的调研（2026-11-18）
 
-目录 C:\Users\WWW\Desktop\douyin-automation-github，14 个仓库全看过一遍。
+当时在本机一个临时目录里，14 个仓库全看过一遍。
 
 真正和私信/评论/点赞相关、值得看的只有两个：
 - cv-cat__catbus：走抖音 Web 接口 + 设备凭证
@@ -234,4 +232,4 @@ catbus 的 docs/platforms/douyin.md:218-219 明确写：写操作（点赞/评�
    catbus 的 msg send --to <用户> 或 --conversation 0:1:<uid>:<uid>，需要设备凭证，风险同上。
 
 4. storage_state 持久化登录态（Lozzi browser.py）
-   把 cookie 存成 json 复用，省得每次扫码。对我意义不大，Edge 的 C:\edge-debug profile 已经存着登录态。
+   把 cookie 存成 json 复用，省得每次扫码。对我意义不大，Edge 的调试 profile 里已经存着登录态。

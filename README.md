@@ -7,20 +7,31 @@
 ## 目录
 
 - `skills/douyin-web-dm-playbook.md` — 操作手册：浏览器怎么起、坐标/点击/发送怎么弄、找人、点赞、评论、发私信、表情、风控、翻车复盘
-- `skills/douyin-survey-playbook.md` — 话术手册：五步流程、深访怎么聊、树洞式接话、六域提纲、话术库、评论区投放规矩
 - `scripts/` — 13 个 Node 脚本
 
 ## 环境
 
-- Edge 浏览器（无头之外都行），带调试端口 9222
+- Edge 浏览器（或 Chromium 内核浏览器），带调试端口 9222
 - Node 18+（用了内置 fetch / WebSocket）
-- 第一次要在 `C:\edge-debug` 这个 profile 里扫码登录抖音；之后登录态一直复用
 
-启动 Edge：
+### 配置（可选，不配也能跑）
+
+脚本里的本机相关路径都走环境变量，默认值是脚本同目录，clone 下来直接用：
+
+| 环境变量 | 作用 | 默认值 |
+|---|---|---|
+| `DOUYIN_EDGE_PATH` | Edge 可执行文件 | Windows 常见安装路径 |
+| `DOUYIN_EDGE_PROFILE` | 调试用浏览器 profile 目录 | `<脚本目录>/edge-profile` |
+| `DOUYIN_PUSH_DIR` | 监视器输出目录 | `<脚本目录>/push` |
+
+第一次要在 `DOUYIN_EDGE_PROFILE` 指向的 profile 里扫码登录抖音；之后登录态一直复用。
+
+启动 Edge（按系统改路径）：
 
 ```
-Start-Process "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" `
-  -ArgumentList '--remote-debugging-port=9222','--user-data-dir=C:\edge-debug','--no-first-run','--no-default-browser-check'
+# Windows PowerShell
+Start-Process "<你的 msedge.exe 路径>" `
+  -ArgumentList '--remote-debugging-port=9222','--user-data-dir=.\edge-profile','--no-first-run','--no-default-browser-check'
 ```
 
 私信页：`https://www.douyin.com/chat?isPopup=1`
@@ -51,4 +62,4 @@ Start-Process "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" `
 
 ## 隐私
 
-发布前已把真实 sec_uid、问卷链接、手机号等换成占位符。脚本里的 `C:\edge-debug`、`D:\Aurabot` 等本机路径按需改成自己的。
+发布前已把真实 sec_uid、问卷链接、手机号等换成占位符，本机绝对路径清成环境变量 + 相对默认值。仓库里不含任何 cookie、登录态或聊天记录。

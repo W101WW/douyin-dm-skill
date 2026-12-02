@@ -9,7 +9,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const OUT = 'D:\\Aurabot\\qq-chats\\push';
+const OUT = process.env.DOUYIN_PUSH_DIR || path.join(__dirname, 'push');
 const FILE = path.join(OUT, 'inbox.jsonl');
 const PIDFILE = path.join(OUT, 'daemon.pid');
 const CDP_PORT = 9222;
