@@ -1,0 +1,9 @@
+node_modules/
+cookie/
+push/
+*.png
+*.jpg
+_t.js
+_t2.js
+_t3.js
+_dbg*.js
